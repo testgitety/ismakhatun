@@ -1,0 +1,25 @@
+{
+  "name": "protfolio_isma",
+  "version": "1.0.0",
+  "description": "This repository contains my **QA Portfolio**, developed to showcase my skills, education, projects, and materials related to **Software Quality Assurance**, with a strong focus on **test automation using Playwright and Cypress**.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JessyTeixeira-QA/jessyteixeira-qa.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/JessyTeixeira-QA/jessyteixeira-qa.github.io/issues"
+  },
+  "homepage": "https://github.com/JessyTeixeira-QA/jessyteixeira-qa.github.io#readme",
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
