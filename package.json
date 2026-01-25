@@ -11,7 +11,10 @@
     "build:client": "cd client && npm run build",
     "build": "npm run build:client",
     "preview": "cd client && npm run preview",
-    "postinstall": "cd client && npm install"
+    "postinstall": "cd client && npm install && cd ../server && npm install"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "keywords": [
     "portfolio",
