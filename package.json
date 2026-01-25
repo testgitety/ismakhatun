@@ -9,7 +9,8 @@
     "dev:server": "cd server && npm run dev",
     "build:client": "cd client && npm run build",
     "build": "npm run build:client",
-    "preview": "cd client && npm run preview"
+    "preview": "cd client && npm run preview",
+    "postinstall": "cd client && npm install"
   },
   "keywords": [
     "portfolio",
