@@ -9,6 +9,7 @@
     "dev:client": "cd client && npm run dev",
     "dev:server": "cd server && npm run dev",
     "preview": "cd client && npm run preview",
+    "build": "echo 'Build script handled by sub-projects'",
     "postinstall": "cd client && npm install && cd ../server && npm install"
   },
   "engines": {
