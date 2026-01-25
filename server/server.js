@@ -1,5 +1,6 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import dotenv from 'dotenv';
 import projectsRoutes from './routes/projects.js';
 import educationRoutes from './routes/education.js';
@@ -15,8 +16,9 @@ const PORT = process.env.PORT || 5000;
 app.set("trust proxy", 1);
 
 // Middleware
+app.use(helmet()); // Enhanced security headers
 app.use(cors({
-    origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
+    origin: process.env.CORS_ORIGIN || '*', // Fallback for initial deployment verification
     credentials: true
 }));
 app.use(express.json());
