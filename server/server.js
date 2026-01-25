@@ -18,7 +18,7 @@ app.set("trust proxy", 1);
 // Middleware
 app.use(helmet()); // Enhanced security headers
 app.use(cors({
-    origin: process.env.CORS_ORIGIN || '*', // Fallback for initial deployment verification
+    origin: '*',
     credentials: true
 }));
 app.use(express.json());
