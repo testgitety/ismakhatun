@@ -38,7 +38,7 @@ const Contact = () => {
                 throw new Error('Submission failed');
             }
         } catch (error) {
-            toast.error('Could not send message. Please try again later.');
+            toast.error('Could not send message. Please try again later..');
             console.error('Contact form error:', error);
         } finally {
             setIsSubmitting(false);
