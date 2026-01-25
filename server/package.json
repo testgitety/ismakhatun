@@ -1,0 +1,29 @@
+{
+    "name": "portfolio-server",
+    "version": "1.0.0",
+    "description": "Backend API for portfolio website",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "nodemon server.js"
+    },
+    "keywords": [
+        "portfolio",
+        "api",
+        "express",
+        "postgresql"
+    ],
+    "author": "Mst Isma Khatun",
+    "license": "ISC",
+    "dependencies": {
+        "express": "^4.21.2",
+        "pg": "^8.13.1",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express-validator": "^7.2.1"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.9"
+    }
+}

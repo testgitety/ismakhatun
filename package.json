@@ -1,25 +1,24 @@
 {
-  "name": "protfolio_isma",
+  "name": "portfolio-fullstack",
   "version": "1.0.0",
-  "description": "This repository contains my **QA Portfolio**, developed to showcase my skills, education, projects, and materials related to **Software Quality Assurance**, with a strong focus on **test automation using Playwright and Cypress**.",
-  "main": "index.js",
+  "description": "Full-stack portfolio with React, Tailwind CSS, and PostgreSQL",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "install-all": "cd client && npm install && cd ../server && npm install",
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build:client": "cd client && npm run build",
+    "preview": "cd client && npm run preview"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/JessyTeixeira-QA/jessyteixeira-qa.github.io.git"
-  },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "portfolio",
+    "react",
+    "tailwind",
+    "postgresql"
+  ],
+  "author": "Mst Isma Khatun",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/JessyTeixeira-QA/jessyteixeira-qa.github.io/issues"
-  },
-  "homepage": "https://github.com/JessyTeixeira-QA/jessyteixeira-qa.github.io#readme",
   "devDependencies": {
-    "vite": "^7.3.1"
+    "concurrently": "^9.1.2"
   }
 }

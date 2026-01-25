@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply transition-colors duration-300 antialiased;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer utilities {
+    .glass-effect {
+        @apply bg-white/80 backdrop-blur-xl border border-white/20 shadow-xl;
+    }
+
+    .dark .glass-effect {
+        @apply bg-gray-900/80 border-white/10;
+    }
+
+    .gradient-text {
+        @apply bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 bg-clip-text text-transparent;
+    }
+
+    .gradient-bg {
+        @apply bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600;
+    }
+
+    .gradient-border {
+        background: linear-gradient(white, white) padding-box,
+            linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6) border-box;
+        border: 2px solid transparent;
+    }
+
+    .dark .gradient-border {
+        background: linear-gradient(rgb(17 24 39), rgb(17 24 39)) padding-box,
+            linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6) border-box;
+    }
+
+    .hover-lift {
+        @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+    }
+
+    .animated-gradient {
+        background: linear-gradient(-45deg, #06b6d4, #3b82f6, #8b5cf6, #ec4899);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+    }
+
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+}
+
+/* Custom scrollbar - Premium look */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-cyan-500 to-blue-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply from-cyan-400 to-blue-500;
+}
+
+/* Selection color */
+::selection {
+    @apply bg-cyan-500/30 text-cyan-900;
+}
+
+.dark ::selection {
+    @apply bg-cyan-500/50 text-cyan-100;
+}
