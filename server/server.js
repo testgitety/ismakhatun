@@ -11,6 +11,9 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// Required for express-rate-limit and other proxy-related features on Render
+app.set("trust proxy", 1);
+
 // Middleware
 app.use(cors({
     origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
@@ -54,3 +57,5 @@ app.listen(PORT, () => {
 });
 
 export default app;
+
+// Trigger restart for env update

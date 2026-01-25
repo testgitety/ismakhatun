@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
+import { contactAPI } from '../utils/api';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -28,16 +29,16 @@ const Contact = () => {
         setIsSubmitting(true);
 
         try {
-            // For now, open mailto link (can be replaced with API call later)
-            const mailtoLink = `mailto:isma.ety91@gmail.com?subject=Message from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${encodeURIComponent(formData.email)}`;
-            window.location.href = mailtoLink;
+            const response = await contactAPI.submit(formData);
 
-            toast.success('Redirecting to your email client...');
-
-            // Reset form
-            setFormData({ name: '', email: '', message: '' });
+            if (response.data.success) {
+                toast.success('Thank you! Your message has been sent successfully.');
+                setFormData({ name: '', email: '', message: '' });
+            } else {
+                throw new Error('Submission failed');
+            }
         } catch (error) {
-            toast.error('Something went wrong. Please try again.');
+            toast.error('Could not send message. Please try again later.');
             console.error('Contact form error:', error);
         } finally {
             setIsSubmitting(false);

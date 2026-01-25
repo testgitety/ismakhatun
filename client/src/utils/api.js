@@ -32,18 +32,20 @@ export default api;
 
 // API endpoints
 export const projectsAPI = {
-    getAll: () => api.get('/projects'),
-    getById: (id) => api.get(`/projects/${id}`),
+    getAll: (config = {}) => api.get('/projects', config),
+    getById: (id, config = {}) => api.get(`/projects/${id}`, config),
+    create: (data, config = {}) => api.post('/projects', data, config),
 };
 
 export const educationAPI = {
-    getAll: () => api.get('/education'),
+    getAll: (config = {}) => api.get('/education', config),
 };
 
 export const contentAPI = {
-    getAll: () => api.get('/content'),
+    getAll: (config = {}) => api.get('/content', config),
 };
 
 export const contactAPI = {
-    submit: (data) => api.post('/contact', data),
+    submit: (data, config = {}) => api.post('/contact', data, config),
+    getAll: (config = {}) => api.get('/contact', config),
 };

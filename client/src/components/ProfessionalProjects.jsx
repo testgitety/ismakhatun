@@ -1,44 +1,40 @@
-const professionalProjectsData = [
-    {
-        id: 1,
-        name: 'xSMART',
-        description: 'SWIFT MX & ISO 20022 messaging platform with comprehensive compliance validation. Facilitates secure financial messaging and cross-border transactions with built-in regulatory compliance.',
-        icon: '🔄',
-        tags: ['SWIFT MX', 'ISO 20022', 'Compliance']
-    },
-    {
-        id: 2,
-        name: 'iQ365',
-        description: 'AML & Compliance Suite featuring multiple regulatory modules for anti-money laundering, KYC, and financial crime prevention across banking operations.',
-        icon: '🛡️',
-        tags: ['AML', 'KYC', 'Compliance', 'RegTech']
-    },
-    {
-        id: 3,
-        name: 'nSMART',
-        description: 'SWIFT messaging platform designed for treasury and cash management operations, enabling secure and efficient financial communications for corporate banking.',
-        icon: '🏦',
-        tags: ['SWIFT', 'Treasury', 'Cash Management']
-    },
-    {
-        id: 4,
-        name: 'nSCREEN / nOFAC',
-        description: 'Automated sanction screening system for real-time transaction monitoring against global watchlists including OFAC, UN, and EU sanctions databases.',
-        icon: '🔍',
-        tags: ['Sanctions', 'OFAC', 'Screening', 'Watchlist']
-    },
-    {
-        id: 5,
-        name: 'nREMIT',
-        description: 'Cross-border remittance and banking integration platform enabling seamless international money transfers with multi-channel banking connectivity.',
-        icon: '🌐',
-        tags: ['Remittance', 'Cross-border', 'Banking API']
-    }
-];
+import { useState, useEffect } from 'react';
+import { projectsAPI } from '../utils/api';
 
 const ProfessionalProjects = () => {
+    const [projects, setProjects] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const response = await projectsAPI.getAll();
+                setProjects(response.data);
+            } catch (error) {
+                console.error('Error fetching professional projects:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProjects();
+    }, []);
+
+    if (loading) {
+        return (
+            <section id="professional-projects" className="py-16 px-6 max-w-7xl mx-auto bg-gray-50 dark:bg-gray-900/50">
+                <div className="flex items-center justify-center gap-3">
+                    <svg className="animate-spin h-8 w-8 text-primary" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                    <p className="text-gray-600 dark:text-gray-400">Loading professional projects...</p>
+                </div>
+            </section>
+        );
+    }
+
     return (
-        <section id="professional-projects" className="py-16 px-6 max-w-7xl mx-auto bg-gray-50 dark:bg-gray-900/50">
+        <section id="projects" className="py-16 px-6 max-w-7xl mx-auto bg-gray-50 dark:bg-gray-900/50">
             <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-2 gradient-text">
                 Professional Projects
             </h2>
@@ -47,7 +43,7 @@ const ProfessionalProjects = () => {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {professionalProjectsData.map((project) => (
+                {projects.map((project) => (
                     <div
                         key={project.id}
                         className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-card hover:shadow-card-hover dark:hover:shadow-glow transition-all duration-300 hover:-translate-y-2 p-6 flex flex-col"
@@ -67,7 +63,7 @@ const ProfessionalProjects = () => {
 
                         {/* Tags */}
                         <div className="flex flex-wrap gap-2">
-                            {project.tags.map((tag, index) => (
+                            {project.tags && project.tags.map((tag, index) => (
                                 <span
                                     key={index}
                                     className="px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-primary/10 to-secondary/10 text-primary dark:text-secondary border border-primary/20 dark:border-secondary/20 rounded-lg hover:bg-gradient-to-r hover:from-primary hover:to-secondary hover:text-white transition-all duration-200 hover:-translate-y-0.5"

@@ -93,7 +93,7 @@ const Projects = () => {
     }
 
     return (
-        <section id="projects" className="py-16 px-6 max-w-7xl mx-auto">
+        <section id="github-projects" className="py-16 px-6 max-w-7xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-2 gradient-text">Projects</h2>
             <p className="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-2xl mx-auto">
                 Check out my public projects on GitHub
