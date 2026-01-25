@@ -8,7 +8,7 @@ export default defineConfig({
         port: 5175
     },
     build: {
-        outDir: '../dist',
+        outDir: 'dist',
         emptyOutDir: true
     }
 })
